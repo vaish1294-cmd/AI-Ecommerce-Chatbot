@@ -13,7 +13,6 @@ def get_cart():
 
 # Remove product from cart
 def remove_from_cart(product_name):
-
     for item in cart:
         if item["name"] == product_name:
             cart.remove(item)
@@ -22,18 +21,19 @@ def remove_from_cart(product_name):
 
 # Calculate total price
 def get_total():
-
-    total = 0
+    total = 0.0
 
     for item in cart:
+        price = item.get("price", 0)
 
-        price = item["price"]
+        # If price is a string like "$999" or "$1,299"
+        if isinstance(price, str):
+            price = price.replace("$", "").replace(",", "").strip()
 
-        # Remove $ symbol
-        price = float(
-            price.replace("$", "")
-        )
-
-        total += price
+        try:
+            total += float(price)
+        except (ValueError, TypeError):
+            # Ignore invalid prices
+            continue
 
     return total
