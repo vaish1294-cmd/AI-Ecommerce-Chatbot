@@ -1,5 +1,5 @@
 # 🛍️ AI E-Commerce Chatbot
-
+website link:https://ai-ecommerce-chatbot-c9m7b6szgoqtclosk968hu.streamlit.app/
 An AI-powered e-commerce shopping assistant built using **Python, Streamlit, and Google Gemini AI**.
 
 The chatbot helps users explore products, get recommendations, compare products, and manage their shopping cart.
